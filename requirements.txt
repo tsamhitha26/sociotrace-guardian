@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+requests
+scikit-learn
+networkx
+matplotlib
+jinja2
+python-multipart

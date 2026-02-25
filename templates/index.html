@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SocioTrace Guardian</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f5f6fa; }
+        h1 { color: #2c3e50; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+        }
+        .risk-low { color: green; font-weight: bold; }
+        .risk-medium { color: orange; font-weight: bold; }
+        .risk-high { color: red; font-weight: bold; }
+        button { padding: 8px 12px; }
+    </style>
+</head>
+<body>
+
+<h1>🛡 SocioTrace Guardian</h1>
+
+<form method="post" action="/analyze">
+    <input type="text" name="username" placeholder="GitHub Username" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if github %}
+<div class="card">
+    <h2>GitHub Profile</h2>
+    <p><strong>Name:</strong> {{ github.name }}</p>
+    <p><strong>Location:</strong> {{ github.location }}</p>
+    <p><strong>Company:</strong> {{ github.company }}</p>
+    <p><strong>Followers:</strong> {{ github.followers }}</p>
+</div>
+
+<div class="card">
+    <h2>Exposure Risk</h2>
+    <p><strong>Risk Score:</strong> {{ risk_score }}%</p>
+    <p><strong>Risk Level:</strong> 
+        <span class="risk-{{ risk_level|lower }}">{{ risk_level }}</span>
+    </p>
+    <p>{{ explanation }}</p>
+</div>
+
+<div class="card">
+    <h2>Mitigation Recommendations</h2>
+    <ul>
+        {% for rec in recommendations %}
+            <li>{{ rec }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Identity Graph</h2>
+    <img src="/static/graph.png" width="400">
+</div>
+{% endif %}
+
+</body>
+</html>
